@@ -9,18 +9,18 @@ vim.g.autoformat = false
 -- Enable line wrapping (no horizontal overflow)
 vim.opt.wrap = true
 vim.opt.linebreak = true
--- Enable OSC 52 clipboard for SSH/tmux sessions (Neovim 0.10+)
-if vim.env.SSH_TTY or vim.env.TMUX then
-  vim.g.clipboard = {
-    name = "OSC 52",
-    copy = {
-      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
-    },
-    paste = {
-      ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
-    },
-  }
-end
+
+-- Google3 specific filetype detection
+vim.filetype.add({
+  extension = {
+    borg = "borg",
+    gcl = "gcl",
+    proto = "proto",
+    textproto = "textproto",
+  },
+  filename = {
+    ["BUILD"] = "bzl",
+    ["WORKSPACE"] = "bzl",
+  },
+})
 
